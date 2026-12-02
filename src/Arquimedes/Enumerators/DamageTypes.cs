@@ -7,7 +7,6 @@ namespace Arquimedes.Enumerators
     [JsonConverter(typeof(StringEnumConverter))]
     public enum DamageTypes
     {
-        None = 0,
         Blunt = 1 << 0,
         Sharp = 1 << 1,
         Pierce = 1 << 2,
