@@ -1,16 +1,15 @@
-﻿using Arquimedes.Enumerators;
+﻿using System;
+using System.Collections.Generic;
+using Arquimedes.Enumerators;
 using Arquimedes.Interfaces;
 using MagusEngine.Core;
 using MagusEngine.Core.Entities;
 using MagusEngine.Core.Entities.Base;
 using MagusEngine.Core.Entities.Interfaces;
-using MagusEngine.Core.Magic;
 using MagusEngine.Systems;
 using MagusEngine.Utils;
 using MagusEngine.Utils.Extensions;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
 
 namespace MagusEngine.Serialization.EntitySerialization
 {
@@ -18,11 +17,11 @@ namespace MagusEngine.Serialization.EntitySerialization
     {
         public override Item? ReadJson(JsonReader reader,
             Type objectType,
-            Item existingValue,
+            Item? existingValue,
             bool hasExistingValue,
             JsonSerializer serializer) => serializer.Deserialize<ItemTemplate>(reader);
 
-        public override void WriteJson(JsonWriter writer, Item value, JsonSerializer serializer)
+        public override void WriteJson(JsonWriter writer, Item? value, JsonSerializer serializer)
         {
             var item = (ItemTemplate)value;
             //item.SerialId = (int)GameLoop.IdGen.UseID();
@@ -176,7 +175,7 @@ namespace MagusEngine.Serialization.EntitySerialization
             else
             {
                 System.Console.WriteLine(itemTemplate.MaterialType);
-                if(itemTemplate.MaterialType == null)
+                if (itemTemplate.MaterialType == null)
                     throw new NullReferenceException($"Something wrong went with the {itemTemplate.Id}");
                 material = DataManager.QueryMaterialWithType(itemTemplate.MaterialType.Value);
             }

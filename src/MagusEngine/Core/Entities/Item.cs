@@ -1,19 +1,17 @@
-﻿using Arquimedes.Enumerators;
-using MagusEngine.Bus.UiBus;
+﻿using System;
+using System.Collections.Generic;
+using Arquimedes.Enumerators;
 using MagusEngine.Core.Entities.Base;
 using MagusEngine.Core.Entities.Interfaces;
 using MagusEngine.Core.WorldStuff.History;
 using MagusEngine.Serialization;
 using MagusEngine.Serialization.EntitySerialization;
-using MagusEngine.Services;
 using MagusEngine.Systems;
 using MagusEngine.Systems.Physics;
 using MagusEngine.Utils;
 using MagusEngine.Utils.Extensions;
 using Newtonsoft.Json;
 using SadRogue.Primitives;
-using System;
-using System.Collections.Generic;
 
 namespace MagusEngine.Core.Entities
 {
@@ -38,11 +36,6 @@ namespace MagusEngine.Core.Entities
             }
         }
         public override int Volume => Length * Height * Broadness;
-
-        /// <summary>
-        /// In what slot can this item be equiped? None means you can't equip the item
-        /// </summary>
-        public EquipType EquipType { get; set; }
 
         /// <summary>
         /// The damage that an item will deal if hitting someone with it, should alway be 1.
@@ -73,8 +66,6 @@ namespace MagusEngine.Core.Entities
         public ItemType ItemType { get; set; }
         public List<Attack> Attacks { get; set; }
         public Limb HeldLimb { get; set; }
-        public ArmorType ArmorType { get; set; }
-        public int Coverage { get; set; }
         public Trait? MaterialTrait { get; set; }
         public MaterialType? MaterialType { get; set; }
         public string ObjectName { get; set; }
@@ -122,47 +113,6 @@ namespace MagusEngine.Core.Entities
             return this;
         }
 
-        public bool Equip(Actor actor)
-        {
-            // We need to store our modifiers in variables before adding them to the stat. just
-            // example code
-
-            /*c.Strength.AddModifier(new StatModifier(10, StatModType.Flat, this));
-            c.Strength.AddModifier(new StatModifier(0.1, StatModType.Percent, this));*/
-
-            if (EquipType == EquipType.None)
-            {
-                Locator.GetService<MessageBusService>()?.SendMessage<AddMessageLog>(new("This item can't be equiped!"));
-                return false;
-            }
-
-            if (!actor.GetEquipment().TryAdd(actor.ActorAnatomy.Limbs.Find(l => l.LimbType.ToString() == EquipType.ToString()).Id, this))
-            {
-                Locator.GetService<MessageBusService>().SendMessage<AddMessageLog>(new($"{actor.Name} has already an item equiped in addHere!"));
-                return false;
-            }
-
-            if (EquipType == EquipType.Hand)
-            {
-                Locator.GetService<MessageBusService>()?.SendMessage<AddMessageLog>(new($"{actor.Name} wields {Name}"));
-            }
-            else
-            {
-                Locator.GetService<MessageBusService>()?.SendMessage<AddMessageLog>(new($"{actor.Name} equipped {Name} in {EquipType}"));
-            }
-
-            return true;
-        }
-
-        public void Unequip(Actor actor)
-        {
-            // Here we need to use the stored modifiers in order to remove them.
-            // Otherwise they would be "lost" in the stat forever.
-            // just example code
-            //c.Strength.RemoveAllModifiersFromSource(this);
-
-            throw new NotImplementedException();
-        }
 
         public double DamageWhenItemStrikes(int itemAcceleration)
         {
@@ -181,7 +131,16 @@ namespace MagusEngine.Core.Entities
 
         public override string ToString()
         {
-            return $"{Name} : Equip {EquipType}";
+            return $"{Name}";
         }
+    }
+
+    public class ItemData
+    {
+    }
+
+    public class ItemParts
+    {
+        
     }
 }

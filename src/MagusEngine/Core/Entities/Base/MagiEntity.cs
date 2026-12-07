@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Arquimedes;
 using Arquimedes.Interfaces;
 using MagusEngine.Exceptions;
 using MagusEngine.Services;
-using MagusEngine.Systems.Physics;
 using SadConsole.Entities;
 using SadRogue.Primitives;
 
@@ -22,7 +22,7 @@ namespace MagusEngine.Core.Entities.Base
         public int HistoryId { get; set; } // stores the history id of the entitiy
         public string Name { get; set; } = null!;
 
-        // I think it's in kilograms
+        // I think it's in kilogram
         public virtual double Weight { get; set; }
 
         public double Mass => Weight / PhysicsConstants.PlanetGravity;

@@ -323,7 +323,7 @@ namespace MagusEngine.Core.Entities
             return Soul.BaseManaRegen;
         }
 
-        public Dictionary<string, Item> GetEquipment() => Body.Equipment;
+        public Dictionary<string, EquipComponent> GetEquipment() => Body.Equipment;
 
         public double GetStaminaRegen()
         {

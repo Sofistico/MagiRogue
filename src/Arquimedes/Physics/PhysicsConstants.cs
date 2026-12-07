@@ -1,4 +1,4 @@
-﻿namespace MagusEngine.Systems.Physics
+namespace Arquimedes
 {
     public static class PhysicsConstants
     {

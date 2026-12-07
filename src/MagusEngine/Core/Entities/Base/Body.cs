@@ -1,4 +1,5 @@
 ﻿using Arquimedes.Enumerators;
+using MagusEngine.Components.EntityComponents;
 using MagusEngine.Core.Entities.Interfaces;
 using MagusEngine.Utils;
 using Newtonsoft.Json;
@@ -22,7 +23,7 @@ namespace MagusEngine.Core.Entities.Base
         /// <summary>
         /// The equipment that the actor is curently using
         /// </summary>
-        public Dictionary<string, Item> Equipment { get; set; }
+        public Dictionary<string, EquipComponent> Equipment { get; set; }
         public int ViewRadius { get; set; }
         public bool IsDed { get; set; }
 
